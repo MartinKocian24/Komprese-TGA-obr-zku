@@ -1,0 +1,11 @@
+Program slouží ke kompresi a dekompresi TGA obrázků pomocí JBK.
+Uživatel příkazovým řádkem rozhodne jestli chce provést kompresi nebo dekompresi.
+Při kompresi se obrázek podle zadáné velikosti bloku rozdělí na menší části (bloky).
+V každém bloku jsou podobné pixely komprimovány, podobnost pixelů je určena maximálním rozdílem barev.
+Po tom co proběhne komprese, vznikne JBK soubor.
+Při dekompresi program načte JBK soubor a ze zakomprimovaných dat vytvoří TGA obrázek.
+Program se překládá pomocí přiloženého Makefile.
+Překlad se provede zadáním příkazu make v kořenové složce projektu.
+Potom už stačí zadat příkazový řádek pro kompresi nebo dekompresi.  
+Příklad pro kompresi: ./jbk compress --max-diff 2 --input carmack.tga --output out.jbk --block-size 4
+Příklad pro dekompresi: ./jbk decompress --input out.jbk --output decompressed.tga
